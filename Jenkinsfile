@@ -52,7 +52,7 @@ pipeline {
                 sh '''
                     export JAVA_HOME=/opt/java/openjdk
                     mvn -B failsafe:integration-test failsafe:verify \
-                        -Dit.test=BuildResultProviderPactIT \
+                        -Dit.test=BuildResultProviderPactVerifyIT \
                         -Dpact.rootDir=${PWD}/target/pacts
                 '''
             }

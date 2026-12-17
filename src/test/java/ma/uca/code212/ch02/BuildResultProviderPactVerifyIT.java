@@ -11,12 +11,12 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 /**
- * Chantier 02 – Fournisseur Pact.
- * Vérifie que le serveur HTTP respecte le contrat généré par le consommateur.
+ * Chantier 02 – Fournisseur Pact (Failsafe IT).
+ * Tourne apres le consommateur qui genere target/pacts/.
  */
 @Provider("BuildResultProvider")
 @PactFolder("target/pacts")
-class BuildResultProviderPactIT {
+class BuildResultProviderPactVerifyIT {
 
     static BuildResultProvider provider;
 

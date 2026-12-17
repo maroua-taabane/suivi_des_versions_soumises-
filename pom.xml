@@ -74,7 +74,7 @@
         <version>3.13.0</version>
       </plugin>
 
-      <!-- Surefire : tests unitaires (ch01 unit + ch02 pact consumer) -->
+      <!-- Surefire : tests unitaires uniquement -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
@@ -82,8 +82,10 @@
         <configuration>
           <includes>
             <include>**/*Test.java</include>
-            <include>**/*Pact*.java</include>
           </includes>
+          <excludes>
+            <exclude>**/*IT.java</exclude>
+          </excludes>
           <systemPropertyVariables>
             <pact.rootDir>${project.build.directory}/pacts</pact.rootDir>
           </systemPropertyVariables>
