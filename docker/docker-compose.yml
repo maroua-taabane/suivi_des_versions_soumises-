@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  # Version stable
+  app-stable:
+    image: localhost:5000/code212/reservations:stable
+    ports:
+      - "8081:8080"
+    environment:
+      - VERSION=stable
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # Version dégradée (latence artificielle simulée via env var)
+  app-degraded:
+    image: localhost:5000/code212/reservations:degraded
+    ports:
+      - "8082:8080"
+    environment:
+      - VERSION=degraded
+      - SIMULATE_LATENCY_MS=3000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+
+  # Prometheus
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=1h"

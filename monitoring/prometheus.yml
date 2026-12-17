@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "app-stable"
+    static_configs:
+      - targets: ["app-stable:8080"]
+    metrics_path: /metrics
+
+  - job_name: "app-degraded"
+    static_configs:
+      - targets: ["app-degraded:8080"]
+    metrics_path: /metrics

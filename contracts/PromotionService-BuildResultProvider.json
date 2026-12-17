@@ -1,0 +1,56 @@
+{
+  "consumer": {
+    "name": "PromotionService"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "text": [
+
+        ]
+      },
+      "description": "GET build result for V2",
+      "key": "b3e72c27",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "V2 build exists and passed"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/build-result"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "buildNumber": "2",
+            "commit": "def456",
+            "passed": true
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.16"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "BuildResultProvider"
+  }
+}

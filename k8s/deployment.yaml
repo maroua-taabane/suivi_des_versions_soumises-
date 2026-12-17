@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: code212-reservations
+  namespace: code212
+  labels:
+    app: code212-reservations
+    version: v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: code212-reservations
+  template:
+    metadata:
+      labels:
+        app: code212-reservations
+        version: v2
+    spec:
+      containers:
+        - name: reservations
+          # Image référencée par digest (pas uniquement par tag) – Chantier 03 & 04
+          image: code212/reservations@sha256:a70884a35a666e43fd356a1e4bfdc61d1e2205ec463c26196a7eef9d1c7b9634
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          env:
+            - name: DB_URL
+              valueFrom:
+                secretKeyRef:
+                  name: code212-db-secret
+                  key: url
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: code212-db-secret
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: code212-db-secret
+                  key: password

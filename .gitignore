@@ -1,0 +1,11 @@
+target/
+*.class
+*.jar
+!target/reservations-1.0.0.jar
+.idea/
+*.iml
+.DS_Store
+reports/dora-summary.csv
+reports/provenance-*.json
+reports/digest-*.txt
+reports/latency-report.csv
