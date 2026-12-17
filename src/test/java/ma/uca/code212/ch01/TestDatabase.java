@@ -14,7 +14,7 @@ import java.sql.SQLException;
 public final class TestDatabase {
 
     // Configurable via variable d'environnement pour Jenkins
-    static final String PG_URL  = System.getenv().getOrDefault("TEST_PG_URL",  "jdbc:postgresql://localhost:5433/code212_test");
+    static final String PG_URL  = System.getenv().getOrDefault("TEST_PG_URL",  "jdbc:postgresql://host.docker.internal:5433/code212_test");
     static final String PG_USER = System.getenv().getOrDefault("TEST_PG_USER", "test");
     static final String PG_PASS = System.getenv().getOrDefault("TEST_PG_PASS", "test");
 
