@@ -8,8 +8,8 @@ pipeline {
     }
 
     environment {
-        IMAGE_NAME    = "code212/reservations"
-        GIT_SHA       = ""
+        IMAGE_NAME = "code212/reservations"
+        GIT_SHA    = "unknown"
     }
 
     stages {
@@ -18,13 +18,13 @@ pipeline {
             steps {
                 checkout scm
                 script {
-                    env.GIT_SHA = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.GIT_SHA = sh(script: 'git rev-parse --short HEAD 2>/dev/null || echo unknown', returnStdout: true).trim()
                     echo "SHA: ${env.GIT_SHA} | Build: ${env.BUILD_NUMBER}"
                 }
             }
         }
 
-        // ── Chantier 01 : Build + Tests + Flyway ─────────────────────────
+        // CH01 : Build + Tests unitaires + Tests integration Flyway/PostgreSQL
         stage('Maven Verify') {
             steps {
                 sh '''
@@ -32,7 +32,8 @@ pipeline {
                     mvn -B clean verify \
                         -DTEST_PG_URL=jdbc:postgresql://host.docker.internal:5433/code212_test \
                         -DTEST_PG_USER=test \
-                        -DTEST_PG_PASS=test
+                        -DTEST_PG_PASS=test \
+                        -Dpact.rootDir=${PWD}/target/pacts
                 '''
             }
             post {
@@ -45,13 +46,14 @@ pipeline {
             }
         }
 
-        // ── Chantier 02 : Pact vérification fournisseur ───────────────────
+        // CH02 : Pact verification fournisseur (le contrat est dans target/pacts apres Maven Verify)
         stage('Pact Verify') {
             steps {
                 sh '''
                     export JAVA_HOME=/opt/java/openjdk
                     mvn -B failsafe:integration-test failsafe:verify \
-                        -Dit.test=BuildResultProviderPactIT
+                        -Dit.test=BuildResultProviderPactIT \
+                        -Dpact.rootDir=${PWD}/target/pacts
                 '''
             }
             post {
@@ -64,7 +66,7 @@ pipeline {
             }
         }
 
-        // ── Chantier 06 : Métriques DORA ─────────────────────────────────
+        // CH06 : Metriques DORA
         stage('DORA Metrics') {
             steps {
                 sh 'python3 scripts/dora_metrics.py reports/pipeline-events.csv || true'
@@ -77,7 +79,7 @@ pipeline {
             }
         }
 
-        // ── Chantier 03 : Build image Docker ─────────────────────────────
+        // CH03 : Build image Docker
         stage('Build Image') {
             steps {
                 sh """
@@ -95,13 +97,13 @@ pipeline {
                     ).trim()
                     echo "Digest: ${env.DOCKER_DIGEST}"
                 }
-                sh "echo ${env.DOCKER_DIGEST} > reports/digest-${env.BUILD_NUMBER}.txt"
+                sh "mkdir -p reports && echo ${env.DOCKER_DIGEST} > reports/digest-${env.BUILD_NUMBER}.txt"
                 archiveArtifacts artifacts: "reports/digest-${env.BUILD_NUMBER}.txt",
                                  allowEmptyArchive: true
             }
         }
 
-        // ── Promotion manuelle ────────────────────────────────────────────
+        // Promotion manuelle
         stage('Approve') {
             steps {
                 timeout(time: 30, unit: 'MINUTES') {
@@ -126,10 +128,10 @@ pipeline {
                              allowEmptyArchive: true
         }
         success {
-            echo "Pipeline VERT – SHA: ${env.GIT_SHA} | Build: ${env.BUILD_NUMBER}"
+            echo "Pipeline VERT - SHA: ${env.GIT_SHA} | Build: ${env.BUILD_NUMBER}"
         }
         failure {
-            echo "Pipeline ROUGE – SHA: ${env.GIT_SHA} | Build: ${env.BUILD_NUMBER}"
+            echo "Pipeline ROUGE - SHA: ${env.GIT_SHA} | Build: ${env.BUILD_NUMBER}"
         }
     }
 }
