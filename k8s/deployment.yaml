@@ -19,8 +19,8 @@ spec:
     spec:
       containers:
         - name: reservations
-          # Image référencée par digest (pas uniquement par tag) – Chantier 03 & 04
-          image: code212/reservations@sha256:a70884a35a666e43fd356a1e4bfdc61d1e2205ec463c26196a7eef9d1c7b9634
+          # Image référencée par digest (pas uniquement par tag) – rollback vers V1
+          image: code212/reservations@sha256:131c4a9c2964e76f425e6782d2333d1e9b77740c6a0c03324bc44f750d33a238
           ports:
             - containerPort: 8080
           livenessProbe:
