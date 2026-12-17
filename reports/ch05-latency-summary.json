@@ -1,0 +1,16 @@
+{
+  "seuil_ms": 1000,
+  "nb_requests": 10,
+  "stable": {
+    "avg_ms": 12.4,
+    "p95_ms": 13.8,
+    "blocked": false
+  },
+  "degraded": {
+    "avg_ms": 3328.6,
+    "p95_ms": 3043.3,
+    "blocked": true
+  },
+  "decision": "DEGRADED_BLOCKED",
+  "mode": "local_containers"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "project": "code212-reservations",
+  "gitSha": "def456",
+  "buildNumber": "2",
+  "imageRef": "code212/reservations:2",
+  "dockerDigest": "sha256:a70884a35a666e43fd356a1e4bfdc61d1e2205ec463c26196a7eef9d1c7b9634",
+  "builtAt": "2026-12-17T15:20:00Z",
+  "builder": "local",
+  "status": "READY",
+  "productLabel": true
+}

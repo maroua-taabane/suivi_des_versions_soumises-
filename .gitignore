@@ -1,11 +1,13 @@
 target/
 *.class
-*.jar
-!target/reservations-1.0.0.jar
-.idea/
 *.iml
+.idea/
 .DS_Store
+mvnw.cmd
+
+# Rapports générés automatiquement (garder les importants)
 reports/dora-summary.csv
-reports/provenance-*.json
-reports/digest-*.txt
 reports/latency-report.csv
+
+# Fichiers sensibles
+reports/digest-*.txt
